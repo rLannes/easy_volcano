@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "easy_volcano"
 dynamic = ["version"]          # taken from the git tag (vX.Y.Z) by hatch-vcs
-description = "Volcano plots for gene differential-expression results."
+description = "Fully customisable, publication-ready volcano plots in one line of Python."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"              
