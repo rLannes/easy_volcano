@@ -1,4 +1,6 @@
 # easy_volcano
+[![PyPI](https://img.shields.io/pypi/v/easy_volcano)](https://pypi.org/project/easy_volcano/)
+[![Python](https://img.shields.io/pypi/pyversions/easy_volcano)](https://pypi.org/project/easy_volcano/)
 
 Fully customisable, publication-ready volcano plots in one line of Python.
 
