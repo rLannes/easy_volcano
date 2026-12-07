@@ -533,7 +533,7 @@ def test_no_labels_requested(df):
 def test_default_legend(df):
     _, ax = ev.plot_volcano(df)
     assert [t.get_text() for t in ax.get_legend().get_texts()] == \
-        ["Overexpressed", "Underexpressed"]
+        ["Up regulated", "Down regulated"]
 
 
 def test_highlight_label_added_to_legend(df):
