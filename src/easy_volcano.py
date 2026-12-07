@@ -253,8 +253,8 @@ def get_highlight_default(y_thr, x_thr, no_default, x, y, color_sig, color_ns, c
                 (lambda d: (d[y] > y_thr) & (d[x] >= x_thr), { "c": color_up}),
                 (lambda d: (d[y] > y_thr) & (d[x] <= -x_thr), { "c": color_down}),
 
-                (lambda d: (d[y] <= y_thr) & (d[x] >= x_thr), { "c": color_up_sig, "label": "Overexpressed"}),
-                (lambda d: (d[y] <= y_thr) & (d[x] <= -x_thr), { "c": color_down_sig,  "label": "Underexpressed"})
+                (lambda d: (d[y] <= y_thr) & (d[x] >= x_thr), { "c": color_up_sig, "label": "Up regulated"}),
+                (lambda d: (d[y] <= y_thr) & (d[x] <= -x_thr), { "c": color_down_sig,  "label": "Down regulated"})
                 ]
         return highlights_default
 
@@ -359,6 +359,7 @@ def plot_volcano(df,
                  label_column = None, # instead of using the index look into this column for label name # label_genes must be from this columns
                  label_format = _LABEL_FORMAT_DEFAULT,
                  label_avoid_self = False,
+                 label_avoid_box = (1.4, 1.6),
                 
                 
                 color_sig = "darkgrey",
@@ -537,6 +538,8 @@ def plot_volcano(df,
         most lines are too short to be drawn: use about 5 to see them.
     label_avoid_self : bool, default False
         Also push each label away from its own point.
+    label_avoid_box: (float, float) default (1.4, 1.4)
+        expand box option fron AdjustText
 
     Lines and grid
     ~~~~~~~~~~~~~~
@@ -578,8 +581,8 @@ def plot_volcano(df,
     show_legend : bool, default True
         Draw the legend. False is the same as legend_loc=None.
     legend_loc : {"bottom", "top", "right"} or None, default "bottom"
-        Legend position. None: no legend. Entries are "Overexpressed",
-        "Underexpressed" and every highlight with a "label"; with no entries,
+        Legend position. None: no legend. Entries are "Down regulated",
+        "Up regulated" and every highlight with a "label"; with no entries,
         no legend is drawn.
     legend_nrows : int or None, default None
         Number of legend rows. None: one row for "top" and "bottom", one column
@@ -679,7 +682,8 @@ def plot_volcano(df,
     indices_same_call_level = group_df.groupby(list(sub), sort=False, dropna=False).indices
 
     # start plotting
-    if ax is None:
+    created_fig = ax is None
+    if created_fig:
         fig , ax = plt.subplots(figsize=(width, height))        
     else:
         fig = ax.figure
@@ -698,7 +702,8 @@ def plot_volcano(df,
 
 
     texts_ = []
-    label_box_container = []
+    #label_box_X = []
+    #label_box_Y = []
     for (X, Y, text, fmt) in labels_container:
         for xi, yi, s in zip(X, Y , text):
             box = fmt.pop("boxes_label", None)
@@ -711,12 +716,12 @@ def plot_volcano(df,
     # add boxed_label option
     if texts_:
         if label_genes_line:
-            adjustText.adjust_text(texts_, expand=(1.1, 1.2), ax=ax,
+            adjustText.adjust_text(texts_, expand=label_avoid_box, ax=ax,
                                    min_arrow_len=label_min_arrow_len,
                                    avoid_self=label_avoid_self,
                                    arrowprops=dict(arrowstyle='-', color='black'))
         else:
-            adjustText.adjust_text(texts_, expand=(1.1, 1.2), ax=ax,
+            adjustText.adjust_text(texts_, expand=label_avoid_box, ax=ax,
                                    min_arrow_len=label_min_arrow_len,
                                    avoid_self=label_avoid_self)
 
@@ -901,7 +906,9 @@ def plot_volcano(df,
             ax.legend(handles=legend_elements,
                            **legend_args)
         
-    plt.tight_layout()
+    if created_fig:
+        fig.tight_layout()
+
     if savefig:
         fig.savefig(savefig, bbox_inches="tight")
 
