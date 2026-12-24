@@ -91,7 +91,11 @@ All examples use the *airway* RNA-seq dataset (DESeq2 results, the same dataset 
     - [Layered highlights: later wins](#layered-highlights-later-wins)
     - [Keep going with matplotlib](#keep-going-with-matplotlib)
     - [Export for Illustrator](#export-for-illustrator)
-4. [All options](#all-options)
+
+4. [Related work](#related-work)
+5. [Use of AI](#use-of-ai)
+6. [License](#license)
+7. [All options](#all-options)
 
 <a id="simple-plot"></a>
 
@@ -523,6 +527,24 @@ rasterize=True: 57 kB
 - continuous colour scales
 - boxed labels
 
+<a id="related-work"></a>
+
+## RELATED WORK
+
+[EnhancedVolcano](https://bioconductor.org/packages/release/bioc/html/EnhancedVolcano.html) is the reference volcano plot package in R. I used it as a benchmark when deciding which features easy_volcano should cover. easy_volcano is an independent Python implementation with its own API, approach and philosophy and shares no code with it.
+EnhancedVolcano was written by Kevin Blighe, Sharmila Rana, and Myles Lewis, (doi:10.18129/B9.bioc.EnhancedVolcano) and is now maintained by Jared Andrews.
+
+<a id="use-of-ai"></a>
+
+## USE OF AI
+
+An LLM was used to write tests and examples and to draft the documentation, including this README. No LLM touched the main code.
+
+<a id="license"></a>
+
+## LICENSE
+MIT License, see the [LICENSE](https://github.com/rLannes/easy_volcano/blob/main/LICENSE) file.
+
 <a id="all-options"></a>
 
 ## All options
@@ -754,5 +776,7 @@ ValueError
     (is `y` already -log10 transformed?), if `clip_pval` is not between 0 and 1,
     or if `legend_loc` is not one of the presets.
 ```
+
+
 
 <!-- options:end -->
