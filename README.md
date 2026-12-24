@@ -14,13 +14,23 @@ Example figure:
 ![Volcano plot of the airway dataset with glucocorticoid targets and collagens highlighted](data/figures/hero.png)
 
 
+> [!WARNING]
+> **This project is in beta.** APIs and behavior may change between releases,
+> so please pin an exact version if you depend on it.
+>
+> Feedback is warmly welcome! Please [open an issue](https://github.com/rLannes/easy_volcano/issues)
+> for bug reports, questions, comments, or ideas.
 
 ## Installation
 
 easy_volcano is  on PyPI.
 
 ```bash
+# latest version
 pip install easy_volcano
+
+# or a specific version
+pip install easy_volcano==0.1.3
 ```
 
 ## Quick start
